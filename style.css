@@ -551,7 +551,7 @@ header:has(> .nav .menu-btn)::before { content: ""; flex: none; height: 94px; }
 .f-cols div { display: flex; flex-direction: column; gap: 4px; }
 .f-cols .eyebrow { margin-bottom: 8px; }
 .f-cols a:hover { color: var(--accent); }
-.e-cta { display: flex; align-items: center; justify-content: space-between; gap: 64px; }
+.e-cta { display: flex; align-items: center; justify-content: space-between; gap: 64px; overflow-x: clip; } /* the spinning ring around the button must not widen the page */
 .e-cta .head { max-width: 640px; gap: 24px; }
 .e-btn { position: relative; flex: none; width: 280px; height: 280px; margin-right: 40px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--accent); color: var(--on-accent); font: 700 28px/1.1 Archivo, sans-serif; text-transform: uppercase; transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s; box-shadow: 0 0 0 16px rgba(82,201,233,.1); }
 .e-btn:hover { transform: scale(1.06); box-shadow: 0 0 0 28px rgba(82,201,233,.12); }
@@ -636,3 +636,6 @@ header:has(> .nav .menu-btn)::before { content: ""; flex: none; height: 94px; }
   .tl2-pane { grid-template-columns: 1fr; gap: 18px; }
   .tl2-time { padding-inline: 16px; } .tl2-ruler { display: none; } .tl2 .clip { font-size: 10px; padding: 0 6px; }
 }
+
+/* [hidden] must beat component display rules (e.g. .work-all .card { display: block }), otherwise filters cannot hide items */
+[hidden] { display: none !important; }

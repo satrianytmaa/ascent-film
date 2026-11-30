@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Ascent Films</title>
+<meta name="description" content="Promotional films, brand films, TV commercials, social content and event films shot by Ascent Films on land, on water and in the air.">
+<link rel="canonical" href="https://ascent.film/work.html">
+<meta name="theme-color" content="#061119">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ascent Films">
+<meta property="og:title" content="Portfolio — Ascent Films">
+<meta property="og:description" content="Promotional films, brand films, TV commercials, social content and event films shot by Ascent Films on land, on water and in the air.">
+<meta property="og:url" content="https://ascent.film/work.html">
+<meta property="og:image" content="https://ascent.film/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Analytics: paste the Plausible or GA4 snippet here at launch (see deployment plan) -->
+<link rel="stylesheet" href="style.css?v=1">
+<style>
+  .nav-links a.on { color: var(--accent); }
+  .work-head { display: flex; flex-direction: column; gap: 16px; padding-bottom: 0; }
+  .work-head .lead { max-width: 640px; }
+  .work-all .cards { margin-top: 32px; row-gap: 48px; }
+  /* name + year sit on the image, over a progressive blur (blur layer = shared rule in style.css) */
+  .work-all .card { position: relative; isolation: isolate; display: block; border-radius: 4px; overflow: hidden; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .work-all .card:hover { transform: translateY(-4px); }
+  .work-all .card .thumb { height: 420px; margin: 0; border-radius: 0; }
+  .work-all .card:hover .thumb { transform: none; }
+  .work-all .card::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(6,17,25,0) 50%, rgba(6,17,25,.85)); }
+  .work-all .card::after { z-index: 1; }
+  .work-all .card .cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 24px; align-items: flex-end; }
+  .work-all .card .cap .eyebrow { color: var(--text-2); }
+  @media (max-width: 900px) { .work-all .card .thumb { height: 320px; } .work-all .cards { row-gap: 16px; } .work-all .card .cap { padding: 20px; } }
+</style>
+</head>
+<body id="top">
+
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="side"><a href="index.html"><img class="logo" src="assets/logo-icon-nav.svg" alt="Ascent Films home"></a></div>
+  <div class="nav-links">
+    <a class="on" href="work.html" aria-current="page">Portfolio</a>
+    <a href="index.html#services">Services</a>
+    <a href="about.html">About</a>
+    <a href="#contact">Contact</a>
+    <div class="menu-foot"><div class="socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></div><a href="mailto:connect@ascent.film">connect@ascent.film</a></div>
+  </div>
+  <div class="side end"><a class="btn btn-primary" href="https://calendly.com/connect-ascent" target="_blank" rel="noopener">Book a call</a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><i></i></button></div>
+</nav>
+
+<main id="main">
+
+<!-- 01 Page head -->
+<header class="section work-head">
+  <p class="eyebrow">[ Portfolio ]</p>
+  <h1 class="display">All projects</h1>
+  <p class="lead">Every film we’ve made on land, on water and in the air — filter by the kind of work you need.</p>
+</header>
+
+<!-- 02 Every project -->
+<section class="section work-all">
+  <div class="filters work-filters" role="group" aria-label="Filter projects" data-filters="#all-work">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">All (12)</button><button class="chip" type="button" data-filter="promo" aria-pressed="false">Promotional (3)</button><button class="chip" type="button" data-filter="social" aria-pressed="false">Social (4)</button><button class="chip" type="button" data-filter="brand" aria-pressed="false">Brand film (3)</button><button class="chip" type="button" data-filter="tvc" aria-pressed="false">TVC (1)</button><button class="chip" type="button" data-filter="event" aria-pressed="false">Event (1)</button>
+  </div>
+  <div class="cards" id="all-work">
+    <a class="card" href="project.html" data-tags="promo" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/featured-case.webp" alt=""></div>
+      <div class="cap"><b>Skydive Australia</b><span class="eyebrow">Promotional · 2026</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="social" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/thumb-1.webp" alt=""></div>
+      <div class="cap"><b>Dekunu</b><span class="eyebrow">Social content · 2025</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="brand" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/thumb-2.webp" alt=""></div>
+      <div class="cap"><b>ExperienceCo</b><span class="eyebrow">Brand film · 2025</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="tvc" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/thumb-3.webp" alt=""></div>
+      <div class="cap"><b>Bacardí</b><span class="eyebrow">TVC · 2024</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="event" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/v3-tile-splendour.webp" alt=""></div>
+      <div class="cap"><b>Splendour in the Grass</b><span class="eyebrow">Event film · 2025</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="social" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/stock/scuba-reef.webp" alt=""></div>
+      <div class="cap"><b>Mask</b><span class="eyebrow">Social content · 2025</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="promo" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/stock/skydive-coast.webp" alt=""></div>
+      <div class="cap"><b>High Fly</b><span class="eyebrow">Promotional · 2024</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="brand" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/stock/hike-valley.webp" alt=""></div>
+      <div class="cap"><b>Lifecykel</b><span class="eyebrow">Brand film · 2024</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="social" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/stock/kitesurf.webp" alt=""></div>
+      <div class="cap"><b>Mara</b><span class="eyebrow">Social content · 2024</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="promo" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/stock/climb-silhouette.webp" alt=""></div>
+      <div class="cap"><b>Cairns Canyoning</b><span class="eyebrow">Promotional · 2025</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="brand" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/stock/aerial-beach.webp" alt=""></div>
+      <div class="cap"><b>Happy Travels</b><span class="eyebrow">Brand film · 2024</span></div>
+    </a>
+    <a class="card" href="project.html" data-tags="social" data-cursor="View">
+      <div class="thumb" data-hover-video="assets/hero.mp4"><img src="assets/stock/4x4-desert.webp" alt=""></div>
+      <div class="cap"><b>Outback Trails Co.</b><span class="eyebrow">Social content · 2024</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- CTA: round "Book a call" button -->
+<section class="e-cta section raised">
+  <div class="head">
+    <p class="eyebrow">[ Connect with us ]</p>
+    <h2 class="display">Got a story? <span class="hl">We’ll shoot it.</span></h2>
+    <p class="lead">We take the time to understand your needs, starting with a no-pressure discovery call.</p>
+  </div>
+  <a class="e-btn" href="https://calendly.com/connect-ascent" target="_blank" rel="noopener">Book<br>a call
+    <svg viewBox="0 0 360 360" aria-hidden="true"><defs><path id="ring" d="M180,180 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"/></defs><text><textPath href="#ring">No-pressure discovery call · Land · Water · Air · </textPath></text></svg>
+  </a>
+</section>
+<!-- Contact: enquiry form. Posts to Formspree; replace YOUR_FORM_ID at launch (see deployment plan). -->
+<section class="section contact" id="contact">
+  <div class="pitch">
+    <div class="head">
+      <p class="eyebrow">[ Prefer to write? ]</p>
+      <h2>Send us <span class="hl">a brief.</span></h2>
+    </div>
+    <div class="mail"><span class="eyebrow">Email us</span><a href="mailto:connect@ascent.film">connect@ascent.film</a></div>
+  </div>
+  <div class="footer-body">
+    <div class="details">
+      <div><span class="eyebrow">Studio</span><span>Burleigh Heads, QLD</span><span>Australia</span></div>
+      <div><span class="eyebrow">Reply time</span><span>Within two working days</span></div>
+      <div><span class="eyebrow">Rather talk?</span><a href="https://calendly.com/connect-ascent" target="_blank" rel="noopener">Book a discovery call →</a></div>
+      <div><span class="eyebrow">We shoot</span><span>Australia-wide, and overseas on request</span></div>
+    </div>
+    <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-enquiry>
+      <input type="hidden" name="_subject" value="New enquiry from the Ascent Films website">
+      <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <div class="two">
+        <label><span class="eyebrow">Name</span><input name="name" autocomplete="name" placeholder="Your name" required></label>
+        <label><span class="eyebrow">Email</span><input type="email" name="email" autocomplete="email" placeholder="you@brand.com" required></label>
+      </div>
+      <div class="two">
+        <label><span class="eyebrow">Project type</span><select name="project"><option value="">Choose one</option><option>Promotional film</option><option>Brand film</option><option>Social content</option><option>TV commercial</option><option>Event film</option><option>Ongoing retainer</option></select></label>
+        <label><span class="eyebrow">Budget range</span><select name="budget"><option value="">Select a range</option><option>Under $5k</option><option>$5k – $15k</option><option>$15k – $40k</option><option>$40k+</option></select></label>
+      </div>
+      <label><span class="eyebrow">Message</span><textarea name="message" placeholder="Tell us about the product, the audience and your timing." required></textarea></label>
+      <div class="form-foot"><span class="small form-status" role="status" aria-live="polite">We reply within two working days.</span><button class="btn btn-primary" type="submit">Send enquiry</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="e-foot">
+  <img class="mark" src="assets/logo-icon.svg" alt="">
+  <div class="e-stats"><div><b>50+</b><span class="eyebrow">Campaigns</span></div><div><b>300+</b><span class="eyebrow">Happy clients</span></div><div><b>5M+</b><span class="eyebrow">Views</span></div></div>
+  <div class="f-cols">
+    <div><span class="eyebrow">Studio</span><span>Burleigh Heads, QLD</span><span>Australia</span></div>
+    <div><span class="eyebrow">Contact</span><a href="mailto:connect@ascent.film">connect@ascent.film</a><a href="https://calendly.com/connect-ascent" target="_blank" rel="noopener">Book a call</a></div>
+    <div><span class="eyebrow">Follow</span><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div><span class="eyebrow">Sitemap</span><a href="index.html">Home</a><a href="work.html">Portfolio</a><a href="index.html#services">Services</a><a href="about.html">About</a><a href="#contact">Contact</a></div>
+  </div>
+  <div class="bottom"><div class="l"><img class="logo" src="assets/logo-icon.svg" alt=""><span class="eyebrow">© 2026 Ascent Films</span></div><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="site.js?v=1" defer></script>
+</body>
+</html>
