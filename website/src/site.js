@@ -208,7 +208,9 @@
     var t0 = performance.now(), DUR = 1600;
     (function step(now) {
       var t = Math.min(1, (now - t0) / DUR);
-      el.textContent = (t === 1 ? m[1] : (end * ease(t)).toFixed(live)) + m[2] + (t === 1 ? m[3] : ''); // "+" lands at the end
+      var n = (end * ease(t)).toFixed(live);
+      if (t === 1 || parseFloat(n) >= end) n = m[1]; // land on the real figure: "4.9M" goes straight to "5M", never via "5.0M"
+      el.textContent = n + m[2] + m[3]; // suffix shows the whole time, so nothing pops in at the end
       if (t < 1) requestAnimationFrame(step);
     })(t0);
   }
