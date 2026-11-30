@@ -27,7 +27,8 @@ export async function onRequestPost({ request, env }) {
   }).then((r) => r.json()).catch(() => ({ success: false }));
   if (!check.success) return json({ ok: false, error: "The spam check failed. Please try again." }, 403);
 
-  const page = request.headers.get("Referer") || "";
+  let page = ""; // which page it was sent from; only a plain web address, since it becomes a clickable link in Notion
+  try { const u = new URL(request.headers.get("Referer")); if (/^https?:$/.test(u.protocol)) page = u.href.slice(0, 500); } catch {}
   const team = env.TEAM_EMAIL || settings.email;
   const summary = [`Name: ${f.name}`, `Email: ${f.email}`, `Project type: ${f.project || "-"}`, `Budget: ${f.budget || "-"}`, `Sent from: ${page || "-"}`, "", f.message].join("\n");
 
@@ -57,7 +58,7 @@ async function send(env, msg) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: env.FROM_EMAIL, ...msg, to: [msg.to] }),
   });
-  if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
+  if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 200)}`); // short: enough to see what broke without copying whole enquiries into the logs
 }
 
 async function addToNotion(env, f, page) {
@@ -76,7 +77,7 @@ async function addToNotion(env, f, page) {
     headers: { Authorization: `Bearer ${env.NOTION_TOKEN}`, "Notion-Version": "2022-06-28", "Content-Type": "application/json" },
     body: JSON.stringify({ parent: { database_id: env.NOTION_DB_ID }, properties }),
   });
-  if (!r.ok) throw new Error(`Notion ${r.status}: ${await r.text()}`);
+  if (!r.ok) throw new Error(`Notion ${r.status}: ${(await r.text()).slice(0, 200)}`);
 }
 
 function autoReplyText() {

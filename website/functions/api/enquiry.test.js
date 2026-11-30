@@ -7,7 +7,7 @@ const ENV = { TURNSTILE_SECRET: "s", RESEND_API_KEY: "r", FROM_EMAIL: "Ascent Fi
 const FIELDS = { name: "Sam Lee", email: "sam@brand.com", project: "Brand film", budget: "$5k – $15k", message: "We need a launch film.", "cf-turnstile-response": "tok" };
 
 // fail: hostnames whose calls should fail; turnstile: what siteverify answers
-async function run({ fields = FIELDS, env = ENV, fail = [], turnstile = true } = {}) {
+async function run({ fields = FIELDS, env = ENV, fail = [], turnstile = true, referer = "https://ascent.film/about/" } = {}) {
   const calls = [];
   globalThis.fetch = async (url, init) => {
     const host = new URL(url).hostname;
@@ -17,7 +17,7 @@ async function run({ fields = FIELDS, env = ENV, fail = [], turnstile = true } =
   };
   const body = new FormData();
   for (const [k, v] of Object.entries(fields)) body.set(k, v);
-  const request = new Request("https://ascent.film/api/enquiry", { method: "POST", body, headers: { Referer: "https://ascent.film/about/" } });
+  const request = new Request("https://ascent.film/api/enquiry", { method: "POST", body, headers: { Referer: referer } });
   const orig = console.error; console.error = () => {}; // failures are logged on purpose; keep test output clean
   const res = await onRequestPost({ request, env }).finally(() => (console.error = orig));
   return { status: res.status, data: await res.json(), calls };
@@ -73,4 +73,9 @@ test("email-only setup works without Notion keys; long messages split for Notion
   assert.equal((await run({ env: { ...ENV, NOTION_TOKEN: "" } })).status, 200);
   const { calls } = await run({ fields: { ...FIELDS, message: "x".repeat(4500) } });
   assert.equal(sent(calls, "api.notion.com")[0].properties.Message.rich_text.length, 3);
+});
+
+test("only web addresses are stored as the page link", async () => {
+  const { calls } = await run({ referer: "javascript:alert(1)" });
+  assert.equal(sent(calls, "api.notion.com")[0].properties.Page, undefined);
 });
