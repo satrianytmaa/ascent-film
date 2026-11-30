@@ -1,0 +1,5 @@
+{#- Portfolio card. Pass `p` (a project); `tags` adds data-tags for the filter; `cursor` sets the hover badge label. -#}
+<a class="card" href="{{ p.url }}"{% if tags %} data-tags="{{ p.data.tag }}"{% endif %} data-cursor="{{ cursor or 'View' }}">
+  <div class="thumb"{% if hover and p.data.hover_video %} data-hover-video="{{ p.data.hover_video | url }}"{% endif %}><img src="{{ p.data.thumbnail }}" alt=""></div>
+  <div class="cap"><b>{{ p.data.title }}</b><span class="eyebrow">{{ p.data.category }} · {{ p.data.year }}</span></div>
+</a>

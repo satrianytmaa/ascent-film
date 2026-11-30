@@ -1,0 +1,193 @@
+---
+layout: layouts/base.njk
+---
+{#- Case study. Fields come from the project's front matter (src/projects/*.md); empty sections are skipped. -#}
+<!-- 01 Hero: loops the film highlight -->
+<header class="pj-hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="{{ hero_poster or thumbnail }}" aria-hidden="true"><source src="{{ hero_video or settings.showreel }}" type="video/mp4"></video>
+  {%- if highlight %}
+  <span class="scene-tag eyebrow"><i aria-hidden="true"></i>Highlight: {{ highlight }}</span>
+  {%- endif %}
+  <a class="link" href="/work/">← All projects</a>
+  <div class="head">
+    <p class="eyebrow hl">[ {{ category }} · {{ year }} ]</p>
+    <h1 class="display">{{ title }}</h1>
+    <p class="lead">{{ summary }}</p>
+  </div>
+  <div class="case-details">
+    <div class="meta">
+      <div><span class="eyebrow m">Client</span><span>{{ client }}</span></div>
+      <div><span class="eyebrow m">Type</span><span>{{ type }}</span></div>
+      {%- if location %}
+      <div><span class="eyebrow m">Location</span><span>{{ location }}</span></div>
+      {%- endif %}
+      <div><span class="eyebrow m">Year</span><span>{{ year }}</span></div>
+    </div>
+    {%- if full_film %}
+    <a class="btn btn-primary btn-play" href="{{ '#result' if kpis else '#main' }}" data-showreel="{{ full_film | url }}"><span class="tri" aria-hidden="true"></span>Watch full film</a>
+    {%- endif %}
+  </div>
+  <div class="reel"><i></i></div>
+</header>
+
+{%- if goal or concept %}
+
+<!-- 02 Overview: goal + concept -->
+<section class="section pj-wrap">
+  <div class="head pj-head">
+    <p class="eyebrow">[ The project ]</p>
+    <h2>Goal and concept.</h2>
+    {%- if intro %}
+    <p class="lead">{{ intro }}</p>
+    {%- endif %}
+  </div>
+  <div class="duo">
+    <div><p class="eyebrow hl">[ 01 ]</p><h3>Goal</h3><p>{{ goal }}</p></div>
+    <div><p class="eyebrow hl">[ 02 ]</p><h3>Concept</h3><p>{{ concept }}</p></div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if challenges or lessons %}
+
+<!-- 03 Challenges + lessons -->
+<section class="section raised pj-wrap">
+  <div class="head pj-head">
+    <p class="eyebrow">[ Behind the result ]</p>
+    <h2>Challenges and lessons.</h2>
+  </div>
+  <div class="cl">
+    <div>
+      <h3>Challenges</h3>
+      <ol>
+        {%- for c in challenges %}
+        <li><span class="eyebrow">{{ loop.index | pad2 }}</span><b>{{ c.title }}</b><p>{{ c.text }}</p></li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <div class="lessons">
+      <h3>Lessons</h3>
+      <ol>
+        {%- for l in lessons %}
+        <li><span class="eyebrow">{{ loop.index | pad2 }}</span><b>{{ l.title }}</b><p>{{ l.text }}</p></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if palette %}
+
+<!-- 04 Colour palette (sampled from the film stills) -->
+<section class="section pj-wrap">
+  <div class="head pj-head">
+    <p class="eyebrow">[ Colour palette ]</p>
+    <h2>The grade.</h2>
+    {%- if palette_intro %}
+    <p class="lead">{{ palette_intro }}</p>
+    {%- endif %}
+  </div>
+  <div class="palette">
+    {%- for s in palette %}
+    <div class="sw"><div class="chipc" style="background:{{ s.hex }}"></div><div><b>{{ s.name }}</b><span class="eyebrow">{{ s.hex | upper }}</span></div><span class="small">{{ s.note }}</span></div>
+    {%- endfor %}
+  </div>
+  <div class="grade" aria-hidden="true">{% for s in palette %}<i style="--c:{{ s.hex }};--w:{{ s.weight or 1 }}"></i>{% endfor %}</div>
+</section>
+{%- endif %}
+
+{%- if bts %}
+
+<!-- 05 Behind the scenes: first photo is the big one -->
+<section class="section raised pj-wrap">
+  <div class="head pj-head">
+    <p class="eyebrow">[ Behind the scenes ]</p>
+    <h2>Behind the scenes.</h2>
+    {%- if bts_intro %}
+    <p class="lead">{{ bts_intro }}</p>
+    {%- endif %}
+  </div>
+  <div class="bts-grid">
+    <div class="bts-main"><img src="{{ bts[0].image }}" alt="{{ bts[0].alt }}"><p class="small">{{ bts[0].caption }}</p></div>
+    {%- if bts.length > 1 %}
+    <div class="bts-side">
+      {%- for b in bts.slice(1) %}
+      <figure><img src="{{ b.image }}" alt="{{ b.alt }}"><figcaption class="small">{{ b.caption }}</figcaption></figure>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if kpis %}
+
+<!-- 06 Result -->
+<section class="section pj-wrap" id="result">
+  <div class="head pj-head">
+    <p class="eyebrow">[ Result ]</p>
+    <h2>The <span class="hl">numbers.</span></h2>
+    {%- if results_intro %}
+    <p class="lead">{{ results_intro }}</p>
+    {%- endif %}
+  </div>
+  <div class="kpis">
+    {%- for k in kpis %}
+    <div class="kpi"><b>{{ k.value }}</b><span>{{ k.label }}</span><p>{{ k.note }}</p></div>
+    {%- endfor %}
+  </div>
+  {%- if platforms or delivered %}
+  <div class="breakdown">
+    <div>
+      {%- if platforms %}
+      <p class="eyebrow">[ Views by platform ]</p>
+      <div class="bars">
+        {%- for b in platforms %}
+        <div class="bar-row"><span class="eyebrow">{{ b.name }}</span><div class="track"><i style="--v:{{ b.percent }}%"></i></div><span class="val">{{ b.value }}</span></div>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </div>
+    <div>
+      {%- if delivered %}
+      <p class="eyebrow">[ Delivered ]</p>
+      <div class="chips">{% for d in delivered %}<span class="chip">{{ d }}</span>{% endfor %}</div>
+      {%- endif %}
+    </div>
+  </div>
+  {%- endif %}
+</section>
+{%- endif %}
+
+{%- if credits %}
+
+<!-- 07 Credits -->
+<section class="section raised pj-wrap">
+  <div class="head pj-head">
+    <p class="eyebrow">[ Credits ]</p>
+    <h2>The crew.</h2>
+  </div>
+  <div class="credits">
+    {%- for c in credits %}
+    <div><span class="eyebrow m">{{ c.role }}</span><b>{{ c.name }}</b></div>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<!-- 08 More like this: same category first -->
+<section class="section similar">
+  <div class="row-head">
+    <div class="head">
+      <p class="eyebrow">[ Similar projects ]</p>
+      <h2>More like this.</h2>
+    </div>
+    <a class="link" href="/work/">View all projects →</a>
+  </div>
+  <div class="cards">
+    {%- for p in collections.projects | similar(page.url) %}
+    {% set cursor = "View case" %}{% include "partials/card.njk" %}
+    {%- endfor %}
+  </div>
+</section>

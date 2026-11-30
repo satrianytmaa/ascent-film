@@ -1,0 +1,30 @@
+{
+  "home": {
+    "title": "Ascent Films — Adventure & brand film production, Gold Coast",
+    "description": "Ascent Films is a Burleigh Heads film crew making adventure and brand films on land, on water and in the air — from the first call to the final cut.",
+    "hero_eyebrow": "Adventure & brand films",
+    "hero_title": "Ascent Films",
+    "hero_lead": "Shot on land, on water and in the air — by one crew, from the first call to the final cut.",
+    "hero_video": "/assets/hero.mp4",
+    "hero_poster": "/assets/hero-poster.webp",
+    "proof_lead": "We create high-impact promotional content and branded films that blend awe-inspiring emotion with strategic product integration.",
+    "services_lead": "At Ascent Films, we bring adventure to life with renowned outdoor expertise and our Based Media Strategy."
+  },
+  "work": {
+    "title": "Portfolio — Ascent Films",
+    "description": "Promotional films, brand films, TV commercials, social content and event films shot by Ascent Films on land, on water and in the air.",
+    "heading": "All projects",
+    "lead": "Every film we’ve made on land, on water and in the air — filter by the kind of work you need."
+  },
+  "about": {
+    "title": "About — Ascent Films",
+    "description": "Meet Ascent Films: a small Burleigh Heads crew of directors, camera flyers, editors and producers who shoot adventure and brand films across Australia.",
+    "mission": [
+      "Ascent Films is a leading film production team based in Burleigh Heads, Queensland. We are passionate about creating stunning content that captures the feeling of adventure.",
+      "Whether your products are built for the mountains or the sea, we build content that triggers need, strengthens your brand’s voice and turns interest into action."
+    ],
+    "photo": "/assets/v7a-team-on-location.webp",
+    "photo_alt": "The Ascent Film team on location",
+    "team_lead": "One small crew from the first call to the final cut — the same faces behind the camera, on the water and in the edit."
+  }
+}

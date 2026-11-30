@@ -1,0 +1,39 @@
+{#- Shared page shell: head + SEO, nav (except on Home, where it sits inside the hero), page content, CTA, contact form, footer.
+    Pages set `pageKey` to pull title/description from _data/pages.json; case studies compute metaTitle/metaDescription. -#}
+{%- if pageKey %}{% set metaTitle = pages[pageKey].title %}{% set metaDescription = pages[pageKey].description %}{% endif -%}
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ metaTitle }}</title>
+<meta name="description" content="{{ metaDescription }}">
+<link rel="canonical" href="{{ settings.url }}{{ page.url }}">
+<meta name="theme-color" content="#061119">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ settings.name }}">
+<meta property="og:title" content="{{ metaTitle }}">
+<meta property="og:description" content="{{ metaDescription }}">
+<meta property="og:url" content="{{ settings.url }}{{ page.url }}">
+<meta property="og:image" content="{{ settings.url }}/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+{% if settings.analytics %}{{ settings.analytics | safe }}{% else %}<!-- Analytics: add the snippet in _data/settings.json → "analytics" -->{% endif %}
+<link rel="stylesheet" href="{{ '/style.css' | v }}">
+{%- if css %}
+<link rel="stylesheet" href="{{ ('/css/' + css + '.css') | v }}">
+{%- endif %}
+</head>
+<body id="top">
+{% if nav != "hero" %}{% include "partials/nav.njk" %}{% endif %}
+<main id="main">
+{{ content | safe }}
+{% include "partials/cta.njk" %}
+{% include "partials/contact.njk" %}
+</main>
+{% include "partials/footer.njk" %}
+<script src="{{ '/site.js' | v }}" defer></script>
+</body>
+</html>

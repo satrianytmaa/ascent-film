@@ -1,0 +1,11 @@
+<footer class="e-foot">
+  <img class="mark" src="/assets/logo-icon.svg" alt="">
+  <div class="e-stats">{% for s in settings.stats %}<div><b>{{ s.value }}</b><span class="eyebrow">{{ s.short }}</span></div>{% endfor %}</div>
+  <div class="f-cols">
+    <div><span class="eyebrow">Studio</span>{% for line in settings.studio %}<span>{{ line }}</span>{% endfor %}</div>
+    <div><span class="eyebrow">Contact</span><a href="mailto:{{ settings.email }}">{{ settings.email }}</a><a href="{{ settings.calendly }}" target="_blank" rel="noopener">Book a call</a></div>
+    <div><span class="eyebrow">Follow</span>{% include "partials/socials.njk" %}</div>
+    <div><span class="eyebrow">Sitemap</span><a href="/">Home</a><a href="/work/">Portfolio</a><a href="/#services">Services</a><a href="/about/">About</a><a href="#contact">Contact</a></div>
+  </div>
+  <div class="bottom"><div class="l"><img class="logo" src="/assets/logo-icon.svg" alt=""><span class="eyebrow">© {% year %} {{ settings.name }}</span></div><a href="#top">Back to top ↑</a></div>
+</footer>

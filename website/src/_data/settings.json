@@ -1,0 +1,33 @@
+{
+  "name": "Ascent Films",
+  "url": "https://ascent.film",
+  "email": "connect@ascent.film",
+  "calendly": "https://calendly.com/connect-ascent",
+  "showreel": "/assets/hero.mp4",
+  "studio": ["Burleigh Heads, QLD", "Australia"],
+  "reply_time": "Within two working days",
+  "we_shoot": "Australia-wide, and overseas on request",
+  "socials": {
+    "instagram": "https://www.instagram.com/",
+    "facebook": "https://www.facebook.com/",
+    "linkedin": "https://www.linkedin.com/"
+  },
+  "stats": [
+    { "value": "50+", "label": "Successful campaigns", "short": "Campaigns" },
+    { "value": "300+", "label": "Happy clients", "short": "Happy clients" },
+    { "value": "5M+", "label": "Collective views", "short": "Views" }
+  ],
+  "form": {
+    "action": "https://formspree.io/f/YOUR_FORM_ID",
+    "project_types": ["Promotional film", "Brand film", "Social content", "TV commercial", "Event film", "Ongoing retainer"],
+    "budgets": ["Under $5k", "$5k – $15k", "$15k – $40k", "$40k+"]
+  },
+  "categories": [
+    { "key": "promo", "label": "Promotional" },
+    { "key": "social", "label": "Social" },
+    { "key": "brand", "label": "Brand film" },
+    { "key": "tvc", "label": "TVC" },
+    { "key": "event", "label": "Event" }
+  ],
+  "analytics": ""
+}

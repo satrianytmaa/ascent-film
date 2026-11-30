@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+pageKey: about
+section: about
+nav: top
+css: about
+permalink: /about/
+---
+{%- set a = pages.about -%}
+<!-- Our mission -->
+<section class="section">
+  <div class="mission">
+    <div class="copy">
+      <p class="eyebrow">[ About us ]</p>
+      <h2>Our mission.</h2>
+      {%- for para in a.mission %}
+      <p class="lead">{{ para }}</p>
+      {%- endfor %}
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ settings.calendly }}" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-outline" href="/work/">See our work</a>
+      </div>
+    </div>
+    <div class="photo"><img src="{{ a.photo }}" alt="{{ a.photo_alt }}"></div>
+  </div>
+</section>
+
+<!-- The team (_data/team.json) -->
+<section class="section raised" id="team">
+  <div class="row-head">
+    <div class="head">
+      <p class="eyebrow">[ The crew ]</p>
+      <h2>Meet the <span class="hl">team.</span></h2>
+    </div>
+    <p class="lead lead-side">{{ a.team_lead }}</p>
+  </div>
+  <div class="team">
+    {%- for m in team %}
+    <article class="member">
+      <div class="ph"><img src="{{ m.photo }}" alt="{{ m.alt }}" loading="lazy"></div>
+      <div class="info">
+        <div class="who"><b>{{ m.name }}</b><span class="eyebrow">{{ m.role }}</span></div>
+        <div class="soc">
+          {%- if m.instagram %}<a href="{{ m.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>{% endif -%}
+          {%- if m.linkedin %}<a href="{{ m.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.1 1.43-2.1 2.9V21H9z"/></svg></a>{% endif -%}
+        </div>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<!-- How we work -->
+{% include "partials/process.njk" %}

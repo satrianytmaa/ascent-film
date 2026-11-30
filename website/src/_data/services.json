@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Promotional content",
+    "text": "Create content that gets watched, not skipped — sales-focused, and true to your brand.",
+    "chips": ["Sales-focused creative", "True to your brand", "Made for today’s audiences"],
+    "image": "/assets/hero-poster.webp",
+    "video": "/assets/hero.mp4"
+  },
+  {
+    "title": "Tailored video solutions",
+    "text": "Quality media isn’t just a marketing add-on — legitimise your business or translate complex ideas into easily digestible content.",
+    "chips": ["Brand and explainer films", "Complex ideas, made simple", "Built around your needs"],
+    "image": "/assets/thumb-3.webp",
+    "video": "/assets/bts.mp4"
+  },
+  {
+    "title": "Based Media Strategy",
+    "text": "Strategy is the art of setting yourself up to win: message and visuals aligned, then a retainer that keeps you visible.",
+    "chips": ["Custom-built media strategy", "Message and visuals aligned", "Ongoing retainer content"],
+    "image": "/assets/media.webp",
+    "video": "/assets/bts.mp4#t=12"
+  }
+]

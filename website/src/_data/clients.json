@@ -1,0 +1,13 @@
+[
+  { "name": "Mask", "logo": "/assets/logo-mask.png" },
+  { "name": "Dekunu", "logo": "/assets/logo-dekunu.png" },
+  { "name": "Bacardí", "logo": "/assets/logo-bacardi.png" },
+  { "name": "Mara", "logo": "/assets/logo-mara.png" },
+  { "name": "Skydive Australia", "logo": "/assets/logo-skydive.png" },
+  { "name": "Splendour in the Grass", "logo": "/assets/logo-splendour.png" },
+  { "name": "Lifecykel", "logo": "/assets/logo-lifecykel.png" },
+  { "name": "Cairns Canyoning", "logo": "/assets/logo-cairns.png" },
+  { "name": "ExperienceCo", "logo": "/assets/logo-experienceco.png" },
+  { "name": "High Fly", "logo": "/assets/logo-highfly.png" },
+  { "name": "Happy Travels", "logo": "/assets/logo-happytravels.png" }
+]

@@ -1,0 +1,258 @@
+# Pages CMS (https://pagescms.org): a form-based editor for the website's content files.
+# Sign in at app.pagescms.org with GitHub and open this repository. Saving commits to the repo and the site rebuilds.
+# Paths are relative to the repo root. If the website moves to its own repository, drop the "website/" prefix everywhere.
+
+media:
+  input: website/src/assets
+  output: /assets
+  categories: [image, video]
+
+settings:
+  content:
+    merge: true   # keep fields this file doesn't describe when saving
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: website/src/projects
+    exclude: [projects.11tydata.js]
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, year, featured]
+      primary: title
+      sort: [order, year, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Project name, type: string, required: true }
+      - { name: client, label: Client, type: string, required: true }
+      - name: tag
+        label: Portfolio filter
+        type: select
+        required: true
+        options:
+          values:
+            - { value: promo, label: Promotional }
+            - { value: social, label: Social }
+            - { value: brand, label: Brand film }
+            - { value: tvc, label: TVC }
+            - { value: event, label: Event }
+      - { name: category, label: Card label, type: string, required: true, description: "Short label on cards, e.g. Promotional, Social content, TVC" }
+      - { name: type, label: Type, type: string, required: true, description: "Long label on the case study, e.g. Promotional film, TV commercial" }
+      - { name: year, label: Year, type: number, required: true }
+      - { name: location, label: Location, type: string }
+      - { name: order, label: Order in portfolio, type: number, required: true, description: "1 shows first" }
+      - { name: featured, label: Show in Home carousel, type: boolean }
+      - { name: thumbnail, label: Card image, type: image, required: true }
+      - { name: hover_video, label: Hover clip, type: file, description: "Short loop under 10 MB; plays when a card is hovered" }
+      - { name: summary, label: Summary, type: text, required: true, description: "One or two sentences under the title" }
+      - { name: description, label: Search description, type: text, description: "Optional. Defaults to the summary" }
+      - { name: hero_video, label: Case study hero clip, type: file, description: "Defaults to the showreel" }
+      - { name: hero_poster, label: Hero still, type: image, description: "Defaults to the card image" }
+      - { name: highlight, label: Hero highlight tag, type: string, description: "e.g. exit at 15,000 ft" }
+      - { name: full_film, label: Full film, type: string, description: "Video file path or link for the Watch full film button" }
+      - { name: intro, label: Project intro, type: text }
+      - { name: goal, label: Goal, type: text }
+      - { name: concept, label: Concept, type: text }
+      - name: challenges
+        label: Challenges
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
+      - name: lessons
+        label: Lessons
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
+      - { name: palette_intro, label: Colour palette intro, type: text }
+      - name: palette
+        label: Colour palette
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: hex, label: Hex colour, type: string, pattern: "^#[0-9a-fA-F]{6}$" }
+          - { name: note, type: string }
+          - { name: weight, label: Share of the grade bar, type: number }
+      - { name: bts_intro, label: Behind the scenes intro, type: text }
+      - name: bts
+        label: Behind the scenes photos
+        type: object
+        list: true
+        description: "The first photo is shown large"
+        fields:
+          - { name: image, type: image }
+          - { name: alt, label: Alt text, type: string }
+          - { name: caption, type: string }
+      - { name: results_intro, label: Results intro, type: text }
+      - name: kpis
+        label: Results numbers
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: value, type: string, description: "e.g. 2.4M, 41%, +28%" }
+          - { name: label, type: string }
+          - { name: note, type: string }
+      - name: platforms
+        label: Views by platform
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: value, type: string }
+          - { name: percent, label: Bar length (%), type: number, description: "Biggest platform = 100" }
+      - { name: delivered, label: Delivered, type: string, list: true }
+      - name: credits
+        label: Credits
+        type: object
+        list: true
+        fields:
+          - { name: role, type: string }
+          - { name: name, type: string }
+
+  - name: services
+    label: Services
+    type: file
+    path: website/src/_data/services.json
+    list: true
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, type: text }
+      - { name: chips, type: string, list: { max: 3 } }
+      - { name: image, type: image }
+      - { name: video, type: file }
+
+  - name: process
+    label: How we work
+    type: file
+    path: website/src/_data/process.json
+    list: true
+    fields:
+      - { name: name, label: Clip name, type: string, description: "Short word on the timeline, e.g. Discovery" }
+      - { name: title, type: string }
+      - { name: text, type: text }
+      - { name: bullets, type: string, list: true }
+      - { name: length, label: Clip length on timeline, type: number }
+      - { name: image, label: Image (Home), type: image }
+      - { name: alt, label: Alt text (Home), type: string }
+      - { name: about_image, label: Image (About), type: image }
+      - { name: about_alt, label: Alt text (About), type: string }
+
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: website/src/_data/testimonials.json
+    list: true
+    fields:
+      - { name: quote, type: text, required: true, description: "Without quotation marks" }
+      - { name: role, type: string }
+      - { name: company, type: string }
+      - { name: initials, type: string, description: "Two letters in the round badge" }
+
+  - name: team
+    label: Team
+    type: file
+    path: website/src/_data/team.json
+    list: true
+    fields:
+      - { name: name, type: string, required: true }
+      - { name: role, type: string }
+      - { name: photo, type: image }
+      - { name: alt, label: Photo alt text, type: string }
+      - { name: instagram, type: string }
+      - { name: linkedin, type: string }
+
+  - name: clients
+    label: Client logos
+    type: file
+    path: website/src/_data/clients.json
+    list: true
+    fields:
+      - { name: name, type: string, required: true }
+      - { name: logo, type: image }
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: website/src/_data/faq.json
+    list: true
+    fields:
+      - { name: question, type: string, required: true }
+      - { name: answer, type: text }
+
+  - name: pages
+    label: Page text
+    type: file
+    path: website/src/_data/pages.json
+    fields:
+      - name: home
+        label: Home
+        type: object
+        fields:
+          - { name: title, label: Browser tab title, type: string }
+          - { name: description, label: Search description, type: text }
+          - { name: hero_eyebrow, type: string }
+          - { name: hero_title, type: string }
+          - { name: hero_lead, type: text }
+          - { name: hero_video, type: file }
+          - { name: hero_poster, type: image }
+          - { name: proof_lead, label: By the numbers text, type: text }
+          - { name: services_lead, label: Services text, type: text }
+      - name: work
+        label: Portfolio
+        type: object
+        fields:
+          - { name: title, label: Browser tab title, type: string }
+          - { name: description, label: Search description, type: text }
+          - { name: heading, type: string }
+          - { name: lead, type: text }
+      - name: about
+        label: About
+        type: object
+        fields:
+          - { name: title, label: Browser tab title, type: string }
+          - { name: description, label: Search description, type: text }
+          - { name: mission, label: Mission paragraphs, type: text, list: true }
+          - { name: photo, type: image }
+          - { name: photo_alt, type: string }
+          - { name: team_lead, label: Team intro, type: text }
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: website/src/_data/settings.json
+    fields:
+      - { name: name, label: Business name, type: string }
+      - { name: url, label: Live site address, type: string, description: "Used for search and share links, no trailing slash" }
+      - { name: email, type: string }
+      - { name: calendly, label: Calendly link, type: string }
+      - { name: showreel, label: Showreel video, type: file }
+      - { name: studio, label: Studio address lines, type: string, list: true }
+      - { name: reply_time, type: string }
+      - { name: we_shoot, type: string }
+      - name: socials
+        type: object
+        fields:
+          - { name: instagram, type: string }
+          - { name: facebook, type: string }
+          - { name: linkedin, type: string }
+      - name: stats
+        label: Headline stats
+        type: object
+        list: true
+        fields:
+          - { name: value, type: string, description: "e.g. 50+, 5M+" }
+          - { name: label, label: Label (Home), type: string }
+          - { name: short, label: Label (footer), type: string }
+      - name: form
+        label: Enquiry form
+        type: object
+        fields:
+          - { name: action, label: Form endpoint, type: string }
+          - { name: project_types, type: string, list: true }
+          - { name: budgets, label: Budget ranges, type: string, list: true }
+      - { name: analytics, label: Analytics snippet, type: text, description: "Paste the Plausible or GA4 script tag" }

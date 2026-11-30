@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Discovery",
+    "title": "Discovery & game plan",
+    "text": "A no-pressure call to lock goals, audience and message — then a shoot plan and shot list.",
+    "bullets": ["No-pressure discovery call", "Goals, audience and message", "Shoot plan and shot list"],
+    "length": 3,
+    "image": "/assets/stock/crew-clapper.webp",
+    "alt": "Clapperboard on set during planning",
+    "about_image": "/assets/stock/hike-valley.webp",
+    "about_alt": "Hikers scouting a valley location"
+  },
+  {
+    "name": "Production",
+    "title": "Full package production",
+    "text": "Concept, script and casting — then we shoot on land, on water and in the air.",
+    "bullets": ["Concept, script and casting", "On land, on water, in the air", "Edit, grade and sound"],
+    "length": 4,
+    "image": "/assets/stock/crew-operator.webp",
+    "alt": "Camera operator filming on location",
+    "about_image": "/assets/stock/drone-snow.webp",
+    "about_alt": "Drone filming over a snowfield"
+  },
+  {
+    "name": "Delivery",
+    "title": "Delivery & expansion",
+    "text": "Launch-ready masters plus cut-downs for every platform — and a plan for what comes next.",
+    "bullets": ["Cut-downs for every platform", "Launch-ready files", "Ongoing retainer content"],
+    "length": 3,
+    "image": "/assets/stock/crew-videographer.webp",
+    "alt": "Videographer reviewing a shot",
+    "about_image": "/assets/stock/aerial-beach.webp",
+    "about_alt": "Aerial shot of a beach coastline"
+  }
+]

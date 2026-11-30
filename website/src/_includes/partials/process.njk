@@ -1,0 +1,27 @@
+{#- "How we work" edit timeline (Home + About). About uses each step's about_image so its photos don't repeat the team grid. -#}
+{%- set onAbout = page.url == "/about/" -%}
+<section class="section stack center" id="process">
+  <div class="head center" style="max-width:760px">
+    <p class="eyebrow">[ How we work ]</p>
+    <h2>Three steps. <span class="hl">One crew.</span></h2>
+    <p class="lead">Same team from the first call to the final file — so nothing gets lost in hand-offs.</p>
+  </div>
+  <div class="tl2" data-tl>
+    <div class="tl2-view">
+      {%- for s in process %}
+      <div class="tl2-pane{% if loop.first %} on{% endif %}"><img src="{{ s.about_image if onAbout and s.about_image else s.image }}" alt="{{ s.about_alt if onAbout and s.about_image else s.alt }}"><div><span class="tl2-k">Clip {{ loop.index | pad2 }} · {{ s.name }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p><ul>{% for b in s.bullets %}<li>{{ b }}</li>{% endfor %}</ul></div></div>
+      {%- endfor %}
+    </div>
+    <div class="tl2-time">
+      <div class="tl2-top tl2-k"><span class="tl2-tc">00:00:00:00</span><span class="tl2-state">Playing</span></div>
+      <div class="tl2-ruler tl2-k"><span>00:00:00</span><span>00:00:03</span><span>00:00:06</span><span>00:00:09</span><span>00:00:12</span><span>00:00:15</span></div>
+      <div class="trk tl2-k"><span>V1</span><div class="lane">{% for s in process %}<button class="clip{% if loop.first %} on{% endif %}" style="--w:{{ s.length }}"><span>{{ loop.index | pad2 }} ·</span>{{ s.name }}</button>{% endfor %}<i class="playhead"></i></div></div>
+      <div class="trk tl2-k"><span>A1</span><div class="lane a"></div></div>
+    </div>
+  </div>
+  {%- if onAbout %}
+  <div class="step-cta" style="margin-top:72px"><a class="btn btn-primary" href="{{ settings.calendly }}" target="_blank" rel="noopener">Start with a discovery call</a></div>
+  {%- else %}
+  <a class="btn btn-primary" style="margin-top:72px" href="{{ settings.calendly }}" target="_blank" rel="noopener">Start with a discovery call</a>
+  {%- endif %}
+</section>

@@ -1,0 +1,15 @@
+/* work page styles (loaded after style.css) */
+.nav-links a.on { color: var(--accent); }
+.work-head { display: flex; flex-direction: column; gap: 16px; padding-bottom: 0; }
+.work-head .lead { max-width: 640px; }
+.work-all .cards { margin-top: 32px; row-gap: 48px; }
+/* name + year sit on the image, over a progressive blur (blur layer = shared rule in style.css) */
+.work-all .card { position: relative; isolation: isolate; display: block; border-radius: 4px; overflow: hidden; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.work-all .card:hover { transform: translateY(-4px); }
+.work-all .card .thumb { height: 420px; margin: 0; border-radius: 0; }
+.work-all .card:hover .thumb { transform: none; }
+.work-all .card::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(6,17,25,0) 50%, rgba(6,17,25,.85)); }
+.work-all .card::after { z-index: 1; }
+.work-all .card .cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 24px; align-items: flex-end; }
+.work-all .card .cap .eyebrow { color: var(--text-2); }
+@media (max-width: 900px) { .work-all .card .thumb { height: 320px; } .work-all .cards { row-gap: 16px; } .work-all .card .cap { padding: 20px; } }

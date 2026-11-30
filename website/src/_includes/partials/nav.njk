@@ -1,0 +1,13 @@
+{#- nav: "hero" (Home, transparent over the video), "top" (About, solid bar) or unset (Portfolio, case studies). `section` marks the current link. -#}
+{%- set onHome = page.url == "/" -%}
+<nav class="nav{% if nav == 'top' %} topnav{% endif %}">
+  <div class="side">{% if onHome %}<img class="logo" src="/assets/logo-icon-nav.svg" alt="Ascent Films home">{% else %}<a href="/"><img class="logo" src="/assets/logo-icon-nav.svg" alt="Ascent Films home"></a>{% endif %}</div>
+  <div class="nav-links">
+    <a{% if section == 'work' %} class="on" aria-current="page"{% endif %} href="{{ '#work' if onHome else '/work/' }}">Portfolio</a>
+    <a href="{{ '#services' if onHome else '/#services' }}">Services</a>
+    <a{% if section == 'about' %} class="on" aria-current="page"{% endif %} href="/about/">About</a>
+    <a href="#contact">Contact</a>
+    <div class="menu-foot"><div class="socials">{% include "partials/socials.njk" %}</div><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></div>
+  </div>
+  <div class="side end{% if nav == 'top' %} right{% endif %}"><a class="btn btn-primary" href="{{ settings.calendly }}" target="_blank" rel="noopener">Book a call</a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><i></i></button></div>
+</nav>

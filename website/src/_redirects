@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects: old launch-build URLs -> new clean URLs
+/index.html     /                          301
+/work.html      /work/                     301
+/about.html     /about/                    301
+/project.html   /work/skydive-australia/   301

@@ -1,0 +1,151 @@
+---
+layout: layouts/base.njk
+pageKey: home
+nav: hero
+---
+{%- set h = pages.home -%}
+<!-- 01 Hero + nav -->
+<header class="hero">
+  <div class="hero-bg"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="{{ h.hero_poster }}" aria-hidden="true"><source src="{{ h.hero_video }}" type="video/mp4"></video></div>
+  {% include "partials/nav.njk" %}
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="eyebrow">[ {{ h.hero_eyebrow }} ]</p>
+      <h1 class="display">{{ h.hero_title }}</h1>
+      <p class="lead">{{ h.hero_lead }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ settings.calendly }}" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-tonal btn-play" href="#work" data-showreel="{{ settings.showreel | url }}"><span class="tri" aria-hidden="true"></span>Play showreel</a>
+      </div>
+    </div>
+  </div>
+  <div class="reel"><i></i></div>
+</header>
+
+<!-- 02 Proof -->
+<section class="section raised">
+  <div class="row-head">
+    <div class="head">
+      <p class="eyebrow">[ By the numbers ]</p>
+      <h2>Proof, <span class="hl">not promises.</span></h2>
+    </div>
+    <p class="lead lead-side">{{ h.proof_lead }}</p>
+  </div>
+  <div class="stats">
+    {%- for s in settings.stats %}
+    <div class="stat"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>
+    {%- endfor %}
+  </div>
+  <div class="logos">
+    {%- for c in clients %}
+    <div><img src="{{ c.logo }}" alt="{{ c.name }}"></div>
+    {%- endfor %}
+    <div class="more">+ more clients</div>
+  </div>
+</section>
+
+<!-- 03 Selected work: projects marked "featured", in portfolio order -->
+<section class="section" id="work">
+  <div class="row-head">
+    <div class="head">
+      <p class="eyebrow">[ Selected projects ]</p>
+      <h2>Selected work</h2>
+    </div>
+    <a class="btn btn-primary btn-arrow" href="/work/">View all projects <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Selected projects">
+    <div class="car-track">
+      {%- for p in collections.projects | featured %}
+      <article class="featured slide"{% if p.data.hover_video %} data-hover-video="{{ p.data.hover_video | url }}"{% endif %} data-cursor="View case">
+        <img src="{{ p.data.thumbnail }}" alt="">
+        <p class="eyebrow">[ {{ p.data.category }} · {{ p.data.year }} ]</p>
+        <h3>{{ p.data.title }}</h3>
+        <div class="case-details">
+          <div class="meta">
+            <div><span class="eyebrow">Client</span><span>{{ p.data.client }}</span></div>
+            <div><span class="eyebrow">Type</span><span>{{ p.data.type }}</span></div>
+            <div><span class="eyebrow">Year</span><span>{{ p.data.year }}</span></div>
+          </div>
+          <a class="btn btn-primary" href="{{ p.url }}">View case study</a>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="car-ui">
+      <div class="car-dots"></div>
+      <div class="car-arrows">
+        <button class="prev" type="button" aria-label="Previous project">←</button>
+        <button class="next" type="button" aria-label="Next project">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Services: stacked footage cards; hover grows a card, colours and plays its clip -->
+<section class="section" id="services">
+  <div class="row-head">
+    <div class="head">
+      <p class="eyebrow">[ What we do ]</p>
+      <h2>Services</h2>
+    </div>
+    <p class="lead lead-side">{{ h.services_lead }}</p>
+  </div>
+  <div class="sv7-list">
+    {%- for s in services %}
+    <a class="sv7-card" href="#contact">
+      <div class="sv7-media"><img src="{{ s.image }}" alt=""><video muted loop playsinline preload="none" aria-hidden="true"><source src="{{ s.video }}" type="video/mp4"></video></div>
+      <div class="sv7-txt">
+        <span class="n">{{ loop.index | pad2 }}</span>
+        <h3>{{ s.title }}</h3>
+        <div class="sv7-desc"><div>
+          <p>{{ s.text }}</p>
+          <div class="chips">{% for c in s.chips %}<span class="chip">{{ c }}</span>{% endfor %}</div>
+          <span class="go">Start a project <span aria-hidden="true">→</span></span>
+        </div></div>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<!-- 05 How we work -->
+{% include "partials/process.njk" %}
+
+<!-- 06 Testimonials -->
+<section class="section raised" data-slider>
+  <div class="row-head">
+    <div class="head">
+      <p class="eyebrow">[ Client words ]</p>
+      <h2>What clients <span class="hl">say.</span></h2>
+    </div>
+    <div class="car-arrows">
+      <button class="prev" type="button" aria-label="Previous testimonials">←</button>
+      <button class="next" type="button" aria-label="Next testimonials">→</button>
+    </div>
+  </div>
+  <div class="t-track" tabindex="0" aria-label="Testimonials">
+    {%- for t in testimonials %}
+    <figure class="t-card">
+      <blockquote>“{{ t.quote }}”</blockquote>
+      <figcaption class="person"><span class="mono" aria-hidden="true">{{ t.initials }}</span><div><b>{{ t.role }}</b><span class="eyebrow">{{ t.company }}</span></div></figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+</section>
+
+<!-- 07 FAQ -->
+<section class="section">
+  <div class="faq-row">
+    <div class="faq-head">
+      <p class="eyebrow">[ FAQ ]</p>
+      <h2>Questions, <span class="hl">answered.</span></h2>
+      <p class="lead" style="color:var(--text)">[ Anything else? Book a call and we'll talk it through ]</p>
+      <a class="btn btn-primary" href="{{ settings.calendly }}" target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <div class="faq-list">
+      {%- for f in faq %}
+      <details{% if loop.first %} open{% endif %}><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

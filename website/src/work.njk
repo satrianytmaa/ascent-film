@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+pageKey: work
+section: work
+css: work
+permalink: /work/
+---
+<!-- 01 Page head -->
+<header class="section work-head">
+  <p class="eyebrow">[ Portfolio ]</p>
+  <h1 class="display">{{ pages.work.heading }}</h1>
+  <p class="lead">{{ pages.work.lead }}</p>
+</header>
+
+<!-- 02 Every project (files in src/projects/, ordered by "order") -->
+<section class="section work-all">
+  <div class="filters work-filters" role="group" aria-label="Filter projects" data-filters="#all-work">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">All ({{ collections.projects.length }})</button>
+    {%- for c in settings.categories %}{% set n = (collections.projects | byTag(c.key)).length %}{% if n %}<button class="chip" type="button" data-filter="{{ c.key }}" aria-pressed="false">{{ c.label }} ({{ n }})</button>{% endif %}{% endfor %}
+  </div>
+  <div class="cards" id="all-work">
+    {%- for p in collections.projects %}
+    {% set tags = true %}{% set hover = true %}{% set cursor = "View" %}{% include "partials/card.njk" %}
+    {%- endfor %}
+  </div>
+</section>

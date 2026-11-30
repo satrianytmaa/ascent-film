@@ -1,0 +1,32 @@
+<!-- Contact: enquiry form. The action comes from _data/settings.json → form.action -->
+<section class="section contact" id="contact">
+  <div class="pitch">
+    <div class="head">
+      <p class="eyebrow">[ Prefer to write? ]</p>
+      <h2>Send us <span class="hl">a brief.</span></h2>
+    </div>
+    <div class="mail"><span class="eyebrow">Email us</span><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></div>
+  </div>
+  <div class="footer-body">
+    <div class="details">
+      <div><span class="eyebrow">Studio</span>{% for line in settings.studio %}<span>{{ line }}</span>{% endfor %}</div>
+      <div><span class="eyebrow">Reply time</span><span>{{ settings.reply_time }}</span></div>
+      <div><span class="eyebrow">Rather talk?</span><a href="{{ settings.calendly }}" target="_blank" rel="noopener">Book a discovery call →</a></div>
+      <div><span class="eyebrow">We shoot</span><span>{{ settings.we_shoot }}</span></div>
+    </div>
+    <form class="form" action="{{ settings.form.action }}" method="POST" data-enquiry>
+      <input type="hidden" name="_subject" value="New enquiry from the Ascent Films website">
+      <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <div class="two">
+        <label><span class="eyebrow">Name</span><input name="name" autocomplete="name" placeholder="Your name" required></label>
+        <label><span class="eyebrow">Email</span><input type="email" name="email" autocomplete="email" placeholder="you@brand.com" required></label>
+      </div>
+      <div class="two">
+        <label><span class="eyebrow">Project type</span><select name="project"><option value="">Choose one</option>{% for o in settings.form.project_types %}<option>{{ o }}</option>{% endfor %}</select></label>
+        <label><span class="eyebrow">Budget range</span><select name="budget"><option value="">Select a range</option>{% for o in settings.form.budgets %}<option>{{ o }}</option>{% endfor %}</select></label>
+      </div>
+      <label><span class="eyebrow">Message</span><textarea name="message" placeholder="Tell us about the product, the audience and your timing." required></textarea></label>
+      <div class="form-foot"><span class="small form-status" role="status" aria-live="polite">We reply within two working days.</span><button class="btn btn-primary" type="submit">Send enquiry</button></div>
+    </form>
+  </div>
+</section>

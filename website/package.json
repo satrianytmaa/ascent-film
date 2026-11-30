@@ -1,0 +1,16 @@
+{
+  "name": "ascent-films-website",
+  "private": true,
+  "description": "Ascent Films website: Eleventy templates + content files (edited directly or through Pages CMS).",
+  "scripts": {
+    "start": "eleventy --serve --port 8792",
+    "build": "eleventy"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  },
+  "type": "module"
+}
