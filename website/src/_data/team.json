@@ -1,6 +1,41 @@
 [
-  { "name": "Jordan Hale", "role": "Founder & Director", "photo": "/assets/stock/crew-street.webp", "alt": "Jordan directing a street shoot", "instagram": "https://www.instagram.com/", "linkedin": "https://www.linkedin.com/" },
-  { "name": "Mitch Rowe", "role": "Director of Photography", "photo": "/assets/stock/crew-operator.webp", "alt": "Mitch on camera at a coastal location", "instagram": "https://www.instagram.com/", "linkedin": "https://www.linkedin.com/" },
-  { "name": "Sam Okafor", "role": "Editor & Colourist", "photo": "/assets/stock/crew-videographer.webp", "alt": "Sam checking a shot on set", "instagram": "https://www.instagram.com/", "linkedin": "https://www.linkedin.com/" },
-  { "name": "Lena Brooks", "role": "Producer", "photo": "/assets/stock/crew-clapper.webp", "alt": "Lena running the slate on set", "instagram": "https://www.instagram.com/", "linkedin": "https://www.linkedin.com/" }
+  {
+    "name": "Jordan Hale",
+    "role": "Founder & Director",
+    "photo": "/assets/stock/crew-street.webp",
+    "alt": "Jordan directing a street shoot",
+    "instagram": "https://www.instagram.com/",
+    "linkedin": "https://www.linkedin.com/"
+  },
+  {
+    "name": "Mitch Rowe",
+    "role": "Director of Photography",
+    "photo": "/assets/stock/crew-operator.webp",
+    "alt": "Mitch on camera at a coastal location",
+    "instagram": "https://www.instagram.com/",
+    "linkedin": "https://www.linkedin.com/"
+  },
+  {
+    "name": "Sam Okafor",
+    "role": "Editor & Colourist",
+    "photo": "/assets/stock/crew-videographer.webp",
+    "alt": "Sam checking a shot on set",
+    "instagram": "https://www.instagram.com/",
+    "linkedin": "https://www.linkedin.com/"
+  },
+  {
+    "name": "Lena Brooks",
+    "role": "Producer",
+    "photo": "/assets/stock/crew-clapper.webp",
+    "alt": "Lena running the slate on set",
+    "instagram": "https://www.instagram.com/",
+    "linkedin": "https://www.linkedin.com/"
+  },
+  {
+    "name": "Satria Nayottama",
+    "role": "Designer",
+    "alt": "Satria Nayottama",
+    "instagram": "https://www.instagram.com/satrianytma",
+    "linkedin": "https://www.linkedin.com/satria-nayottama"
+  }
 ]
