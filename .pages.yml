@@ -252,7 +252,7 @@ content:
         label: Enquiry form
         type: object
         fields:
-          - { name: action, label: Form endpoint, type: string }
+          - { name: turnstile_site_key, label: Turnstile site key, type: string, description: "From Cloudflare Turnstile. The spam check (and so the form) only works once this is set" }
           - { name: project_types, type: string, list: true }
           - { name: budgets, label: Budget ranges, type: string, list: true }
       - { name: analytics, label: Analytics snippet, type: text, description: "Paste the Plausible or GA4 script tag" }

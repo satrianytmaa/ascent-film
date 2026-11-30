@@ -4,7 +4,8 @@
   "description": "Ascent Films website: Eleventy templates + content files (edited directly or through Pages CMS).",
   "scripts": {
     "start": "eleventy --serve --port 8792",
-    "build": "eleventy"
+    "build": "eleventy",
+    "test": "node --test functions/**/*.test.js"
   },
   "engines": {
     "node": ">=18"

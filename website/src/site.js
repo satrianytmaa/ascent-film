@@ -440,20 +440,20 @@
   });
 })();
 
-// Enquiry form: sends to Formspree without leaving the page and reports back in the status line.
-// Until the real form ID is pasted into the form's action, it tells visitors to email instead.
+// Enquiry form: sends to /api/enquiry (functions/api/enquiry.js) without leaving the page and reports back in the status line.
+// On success the send button makes way for a "Book a call" link; on any failure visitors are pointed to the email address.
 (function () {
   document.querySelectorAll('form[data-enquiry]').forEach(function (form) {
-    var status = form.querySelector('.form-status'), btn = form.querySelector('[type="submit"]');
+    var status = form.querySelector('.form-status'), btn = form.querySelector('[type="submit"]'), book = form.querySelector('.form-book');
     function say(msg, kind) { status.textContent = msg; status.className = 'small form-status' + (kind ? ' ' + kind : ''); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (form.action.indexOf('YOUR_FORM_ID') > -1) { say('The form isn’t connected yet. Please email connect@ascent.film.', 'err'); return; }
       btn.disabled = true; say('Sending…');
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say('Thanks, your brief is in. We’ll reply within two working days.', 'ok'); })
-        .catch(function () { say('That didn’t send. Please email connect@ascent.film instead.', 'err'); })
-        .then(function () { btn.disabled = false; });
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || ''); }); })
+        .then(function () { form.reset(); say('Thanks, your brief is in. We’ll reply within two working days.', 'ok'); btn.hidden = true; if (book) book.hidden = false; })
+        .catch(function (err) { say((err.name === 'Error' && err.message ? err.message : 'That didn’t send.') + ' You can also email connect@ascent.film.', 'err'); }) // server messages are shown; network errors (TypeError) get the generic line
+        .then(function () { btn.disabled = false; if (window.turnstile) turnstile.reset(); }); // a Turnstile token works once, so get a fresh one
     });
   });
 })();

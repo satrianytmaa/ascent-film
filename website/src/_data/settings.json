@@ -18,7 +18,7 @@
     { "value": "5M+", "label": "Collective views", "short": "Views" }
   ],
   "form": {
-    "action": "https://formspree.io/f/YOUR_FORM_ID",
+    "turnstile_site_key": "",
     "project_types": ["Promotional film", "Brand film", "Social content", "TV commercial", "Event film", "Ongoing retainer"],
     "budgets": ["Under $5k", "$5k – $15k", "$15k – $40k", "$40k+"]
   },

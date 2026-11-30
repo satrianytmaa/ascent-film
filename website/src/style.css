@@ -659,6 +659,7 @@ header:has(> .nav .menu-btn)::before { content: ""; flex: none; height: 94px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-status.ok { color: var(--accent); }
 .form-status.err { color: #ff8a8a; }
+.form-foot [hidden] { display: none; } /* .btn sets display, which would override the hidden attribute */
 .form button[disabled] { opacity: .6; cursor: progress; }
 @media (max-width: 900px) { .contact { gap: 40px; } .contact .mail { text-align: left; } .contact .mail a { font-size: 24px; overflow-wrap: anywhere; } }
 @media (max-width: 360px) { .tl2 .clip { font-size: 10px; } }

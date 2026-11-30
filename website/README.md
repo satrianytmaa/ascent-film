@@ -42,6 +42,37 @@ Cloudflare Pages won't publish a single file over 25 MB. Keep hover clips and he
 
 `/.pages.yml` at the repo root configures [Pages CMS](https://pagescms.org): sign in at app.pagescms.org with GitHub, open the repository, and every content file above gets a form, with image upload into `src/assets/`. Saving makes a commit; the host rebuilds the site in about a minute. Paths in `.pages.yml` start with `website/`; drop that prefix if the site moves to its own repository.
 
+## Enquiry form
+
+The form on every page posts to `/api/enquiry`, a Cloudflare Pages Function in `functions/api/enquiry.js`. It checks the fields, the honeypot and Cloudflare Turnstile, then at the same time emails the team, adds a card to Notion and sends the visitor an auto-reply. The enquiry counts as received if the team email **or** the Notion card works; if both fail, the visitor is told to email instead. Failures are logged in Cloudflare (Pages project → Functions → Logs).
+
+It only runs on Cloudflare, so on the GitHub Pages review link and in `npm start` the form shows "That didn't send". `npm test` checks the function with fake services.
+
+### Setup
+
+1. **Turnstile:** Cloudflare dashboard → Turnstile → add a widget for the domain (mode: Managed). Put the **site key** in `settings.json` → `form.turnstile_site_key` (or Pages CMS → Site settings) and the **secret key** in `TURNSTILE_SECRET`. The form refuses everything until both are set.
+2. **Email (Resend):** create an account, add and verify the domain `send.ascent.film` (its DNS records go in Cloudflare), create an API key.
+3. **Notion:** create an internal integration at notion.so/profile/integrations, then share the Enquiries database with it (database ⋯ → Connections). The database ID is the 32-character code in its URL.
+4. Add the variables below in Cloudflare → Pages project → Settings → Variables and secrets (as **Secrets**), then redeploy.
+5. Optional: Cloudflare → Security → WAF → rate limiting rule on `/api/enquiry` (e.g. 5 requests a minute per IP).
+
+| Variable | Value | Needed for |
+| --- | --- | --- |
+| `TURNSTILE_SECRET` | Turnstile secret key | Always |
+| `RESEND_API_KEY` | Resend API key | Team email and auto-reply |
+| `FROM_EMAIL` | `Ascent Films <hello@send.ascent.film>` | Team email and auto-reply |
+| `TEAM_EMAIL` | Optional; defaults to `email` in `settings.json` | Where enquiries go |
+| `NOTION_TOKEN` | The integration's secret | Notion card |
+| `NOTION_DB_ID` | Enquiries database ID | Notion card |
+
+Email and Notion each switch on once their variables are set, so the form can launch with email only.
+
+### Notion "Enquiries" database
+
+The function fills these properties, so the names and types must match exactly: **Name** (title), **Email** (email), **Project type** (select), **Budget** (select), **Message** (text), **Page** (URL), **Status** (status, with an option called `New`). Add anything the team needs on top, for example Owner (person), Next action (date), Notes (text).
+
+For local testing with the real services, Turnstile's test keys always pass: site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`.
+
 ## Templates and styles
 
 - `src/_includes/layouts/base.njk`: shared page shell (head and SEO tags, nav, CTA, contact form, footer)
